@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 
-export type ServiceTag = { label: string; href?: string };
+/** `href` and `topicTitle` are set together, only when the tag has an FAQ page. */
+export type ServiceTag = { label: string; href?: string; topicTitle?: string };
 export type Service = { title: string; tags: ServiceTag[]; matters: string };
 
 // The practice-area schedule. From md up it renders as the fee-schedule
@@ -104,6 +105,27 @@ export function ServicesSchedule({ services }: { services: Service[] }) {
                 <p className="pb-5 text-sm leading-relaxed text-body md:max-w-[85ch] md:text-base">
                   {matters}
                 </p>
+                {/* Mobile only: the tag list is hidden below md, so the FAQ
+                    links are repeated here under full topic titles. They sit
+                    above the row toggle (z-10) and leave the tab order while
+                    the panel is collapsed. */}
+                {tags.some((t) => t.href) ? (
+                  <ul className="space-y-2 pb-5 text-sm leading-relaxed text-body md:hidden">
+                    {tags.map(({ href, topicTitle }) =>
+                      href ? (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            tabIndex={isOpen ? undefined : -1}
+                            className="relative z-10 underline decoration-muted/60 underline-offset-4"
+                          >
+                            {topicTitle}
+                          </Link>
+                        </li>
+                      ) : null,
+                    )}
+                  </ul>
+                ) : null}
               </div>
             </div>
           </div>

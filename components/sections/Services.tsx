@@ -75,10 +75,12 @@ const serviceSources: ServiceSource[] = [
 // bundle with ServicesSchedule.
 const services: Service[] = serviceSources.map(({ tags, ...service }) => ({
   ...service,
-  tags: tags.map(({ label, faq }) => ({
-    label,
-    href: faq && getFaqTopic(faq) ? `/faq/${faq}` : undefined,
-  })),
+  tags: tags.map(({ label, faq }) => {
+    const topic = faq ? getFaqTopic(faq) : undefined;
+    return topic
+      ? { label, href: `/faq/${topic.slug}`, topicTitle: topic.title }
+      : { label };
+  }),
 }));
 
 // Practice areas set like a fee schedule — numbered rows, dot leaders

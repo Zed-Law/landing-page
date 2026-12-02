@@ -112,6 +112,14 @@ export async function getPostSlugs(): Promise<string[]> {
   return client.fetch(`*[_type == "post" && defined(slug.current)].slug.current`);
 }
 
+/** An author by slug, or null if not found. Used by the FAQ page byline. */
+export async function getAuthor(slug: string): Promise<Author | null> {
+  return client.fetch(
+    `*[_type == "author" && slug.current == $slug][0] { name, image, "bio": pt::text(bio) }`,
+    { slug },
+  );
+}
+
 /** A referrer by slug, or null if none matches. Used by the homepage referral chip. */
 export async function getReferrer(slug: string): Promise<Referrer | null> {
   return client.fetch(

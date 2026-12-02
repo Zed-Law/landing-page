@@ -85,7 +85,15 @@ const ROW_2: Logo[] = [
     imgClassName: "h-12 sm:h-14",
     knockout: true,
   },
-  { name: "Surf Life Saving", file: "Surf-Life-Saving-v2.svg", knockout: true },
+  // Emblem + two-line lockup: at wordmark height the text is illegible, so it
+  // runs taller to match the optical weight of its neighbours. ROW_2's top
+  // margin is trimmed to compensate for the taller row.
+  {
+    name: "Surf Life Saving",
+    file: "Surf-Life-Saving-v3.svg",
+    sizeClassName: "h-12 sm:h-14",
+    knockout: true,
+  },
 ];
 
 // One copy of a logo row. Rendered twice per track so the -50% translate
@@ -248,7 +256,7 @@ export function Hero() {
               <LogoGroup logos={ROW_1} />
             </div>
           </div>
-          <div className="mt-7 overflow-hidden" style={edgeFade}>
+          <div className="mt-[18px] overflow-hidden sm:mt-4" style={edgeFade}>
             <div className="flex w-max animate-marquee-reverse items-center">
               <LogoGroup logos={ROW_2} />
               <LogoGroup logos={ROW_2} />

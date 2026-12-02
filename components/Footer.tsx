@@ -13,7 +13,6 @@ const practiceAreas = [
   "Dispute resolution",
   "Employment",
   "Migration",
-  "Wills and estate planning",
   "General counsel",
 ];
 

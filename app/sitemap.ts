@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity";
+import { FAQ_LAST_UPDATED, faqTopics } from "@/data/faqs";
 
 // Regenerate hourly so a post published in Sanity reaches the sitemap without
 // a redeploy. (The old next-sitemap setup only wrote the file at build time.)
@@ -32,6 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    ...faqTopics.map((topic) => ({
+      url: `${SITE_URL}/faq/${topic.slug}`,
+      lastModified: new Date(FAQ_LAST_UPDATED),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.lastmod),

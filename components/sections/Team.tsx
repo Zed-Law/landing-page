@@ -13,7 +13,16 @@ import {
 const HEADSHOT_BASE =
   "https://vmsgvrvjo3qlecsp.public.blob.vercel-storage.com/zed-landing-components/lawyer-profiles";
 
-const team = [
+type TeamMember = {
+  name: string;
+  role: string;
+  image: string;
+  imagePosition?: string;
+  bio: string;
+  linkedin: string;
+};
+
+const team: TeamMember[] = [
   {
     name: "Nandan Subramaniam",
     role: "Principal",
@@ -27,14 +36,6 @@ const team = [
     image: `${HEADSHOT_BASE}/phil-profile-charcoal.jpeg`,
     bio: "Leads the corporate and commercial function at Zed Law. Advises on M&A, venture capital and private equity, with a reputation for pragmatic advice aligned with your broader business goals.",
     linkedin: "https://www.linkedin.com/in/phillipkilazoglou/",
-  },
-  {
-    name: "Thilini Samarawickrama",
-    role: "Lawyer",
-    image: `${HEADSHOT_BASE}/thilini-profile-charcoal.jpeg`,
-    imagePosition: "center 15%",
-    bio: "Drafts and negotiates commercial agreements and advises on regulatory compliance, licensing and governance across jurisdictions. Partners closely with product and operations teams to deliver practical solutions.",
-    linkedin: "https://www.linkedin.com/in/thilini-samarawickrama-60245b24/",
   },
   {
     name: "Aloizio Ferreira Compart",
